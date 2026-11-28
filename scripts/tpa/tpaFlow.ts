@@ -82,6 +82,7 @@ export function acceptRequest(to: Player, req: TpaRequest): void {
     kind: "tpa",
     mover,
     payer: from,
+    waitForStill: true,
     resolve: () => (goal.isValid ? { dimension: goal.dimension, location: goal.location } : undefined),
     onCancelled: () => tell(mover.id === from.id ? to : from, t("bus.tpa.cancelled")),
   });

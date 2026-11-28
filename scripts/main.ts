@@ -83,6 +83,13 @@ import "./settings/sections/rtpSection";
 import "./tpa/tpaCommands";
 import "./tpa/tpaPrivacyCommands";
 
+// Warps and spawn
+import "./warps/warpStore";
+import "./warps/warpService";
+import "./warps/warpCommands";
+import "./warps/warpFirstJoin";
+import "./settings/sections/warpSection";
+
 // Debug menu: stripped from production builds (see justfile dropLabels)
 import "./debug/debugSection";
 

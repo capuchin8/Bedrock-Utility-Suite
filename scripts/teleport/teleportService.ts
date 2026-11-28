@@ -6,6 +6,7 @@ import {
   type CustomCommandOrigin,
   type CustomCommandResult,
   type Dimension,
+  type Vector2,
   type Vector3,
 } from "@minecraft/server";
 import type { UIRawMessage } from "@minecraft/server-ui";
@@ -39,6 +40,8 @@ registerPermission({
 export interface Destination {
   dimension: Dimension;
   location: Vector3;
+  /** Optional facing: x = pitch, y = yaw. */
+  rotation?: Vector2;
 }
 
 export interface TeleportRequest {
@@ -52,6 +55,11 @@ export interface TeleportRequest {
    * Return undefined if there is nowhere to go; the player is not charged.
    */
   resolve: () => Promise<Destination | undefined> | Destination | undefined;
+  /**
+   * true = if the mover is still moving when the warm-up would start (e.g. a TPA request was accepted
+   * while they were walking), wait for them to stop instead of cancelling. The countdown then starts.
+   */
+  waitForStill?: boolean;
   /** Runs (in a normal context) after the player arrived. */
   onArrived?: (mover: Player) => void;
   /** Runs when the teleport did not happen (cancelled, denied, no destination). */
@@ -78,7 +86,15 @@ interface Warmup {
   dimensionId: string;
   endTick: number;
   lastSecond: number;
+  seconds: number;
+  /** false while waiting for the mover to stop (waitForStill). */
+  settled: boolean;
+  last: Vector3;
+  giveUpTick: number;
 }
+
+/** How long a mover may keep moving before a waitForStill teleport gives up. */
+const STILL_TIMEOUT_TICKS = 20 * 20;
 
 const cooldownKey = (kind: TeleportKind, player: Player): string => `${kind}:${player.id}`;
 
@@ -116,7 +132,8 @@ export function checkTeleport(kind: TeleportKind, mover: Player, payer: Player =
   if (canBypassTeleportRules(payer)) return undefined;
 
   const left = getCooldownLeftMs(kind, payer);
-  if (left > 0) return { denial: "cooldown", who: payer, detail: t("bus.teleport.cooldown_left", formatDuration(left)) };
+  if (left > 0)
+    return { denial: "cooldown", who: payer, detail: t("bus.teleport.cooldown_left", formatDuration(left)) };
 
   if (rules.cost > 0 && getBalance(payer) < rules.cost) {
     return { denial: "cost", who: payer, detail: t("bus.teleport.cost_needed", rules.cost, getShop().currencyName) };
@@ -178,7 +195,12 @@ export function beginTeleport(req: TeleportRequest): boolean {
     dimensionId: mover.dimension.id,
     endTick: system.currentTick + seconds * 20,
     lastSecond: -1,
+    seconds,
+    settled: !req.waitForStill,
+    last: mover.location,
+    giveUpTick: system.currentTick + STILL_TIMEOUT_TICKS,
   });
+  if (req.waitForStill) tell(mover, t("bus.teleport.stand_still_chat"));
   ensureLoop();
   ensureHurtListener();
   return true;
@@ -219,12 +241,28 @@ function tickWarmups(): void {
       w.req.onCancelled?.();
       continue;
     }
-    if (s.cancelOnMove && hasMoved(p, w)) {
-      cancelWarmup(p, "bus.teleport.cancelled_move");
-      continue;
-    }
     if (!s.rules[w.req.kind].allowInCombat && isInCombat(p)) {
       cancelWarmup(p, "bus.teleport.cancelled_combat");
+      continue;
+    }
+    if (!w.settled) {
+      // Accepted while moving: wait until they stand still, then start the real countdown from there.
+      const l = p.location;
+      const dx = l.x - w.last.x;
+      const dy = l.y - w.last.y;
+      const dz = l.z - w.last.z;
+      w.last = l;
+      if (dx * dx + dy * dy + dz * dz > 0.01) {
+        if (system.currentTick > w.giveUpTick) cancelWarmup(p, "bus.teleport.cancelled_move");
+        else p.onScreenDisplay.setActionBar(t("bus.teleport.stand_still"));
+        continue;
+      }
+      w.settled = true;
+      w.start = l;
+      w.dimensionId = p.dimension.id;
+      w.endTick = system.currentTick + w.seconds * 20;
+    } else if (s.cancelOnMove && hasMoved(p, w)) {
+      cancelWarmup(p, "bus.teleport.cancelled_move");
       continue;
     }
     const left = w.endTick - system.currentTick;
@@ -321,7 +359,10 @@ async function complete(req: TeleportRequest): Promise<void> {
         return;
       }
       try {
-        mover.teleport(dest.location, { dimension: dest.dimension });
+        mover.teleport(dest.location, {
+          dimension: dest.dimension,
+          ...(dest.rotation ? { rotation: dest.rotation } : {}),
+        });
       } catch (e) {
         console.warn(`[bus:teleport] teleport failed: ${e}`);
         if (charge > 0) tryRefund(payer, charge);

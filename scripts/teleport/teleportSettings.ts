@@ -8,8 +8,8 @@ import { registerShareable } from "../share/shareRegistry";
 
 const KEY = "bus:teleport_settings";
 
-export type TeleportKind = "rtp" | "tpa";
-export const TELEPORT_KINDS: readonly TeleportKind[] = ["rtp", "tpa"];
+export type TeleportKind = "rtp" | "tpa" | "warp" | "spawn";
+export const TELEPORT_KINDS: readonly TeleportKind[] = ["rtp", "tpa", "warp", "spawn"];
 
 export const TELEPORT_LIMITS = {
   cooldown: { min: 0, max: 86_400 },
@@ -47,6 +47,8 @@ export const DEFAULT_TELEPORT: TeleportSettings = {
   rules: {
     rtp: { cooldown: 60, warmup: 3, allowInCombat: false, cost: 0 },
     tpa: { cooldown: 10, warmup: 3, allowInCombat: false, cost: 0 },
+    warp: { cooldown: 10, warmup: 3, allowInCombat: false, cost: 0 },
+    spawn: { cooldown: 0, warmup: 3, allowInCombat: false, cost: 0 },
   },
   cancelOnMove: true,
   cancelOnDamage: true,
@@ -75,7 +77,12 @@ export function normalizeTeleport(v: unknown): TeleportSettings | undefined {
   const rules = isRecord(v.rules) ? v.rules : {};
   const bool = (x: unknown, fb: boolean): boolean => (typeof x === "boolean" ? x : fb);
   return {
-    rules: { rtp: normalizeRules(rules.rtp, d.rules.rtp), tpa: normalizeRules(rules.tpa, d.rules.tpa) },
+    rules: {
+      rtp: normalizeRules(rules.rtp, d.rules.rtp),
+      tpa: normalizeRules(rules.tpa, d.rules.tpa),
+      warp: normalizeRules(rules.warp, d.rules.warp),
+      spawn: normalizeRules(rules.spawn, d.rules.spawn),
+    },
     cancelOnMove: bool(v.cancelOnMove, d.cancelOnMove),
     cancelOnDamage: bool(v.cancelOnDamage, d.cancelOnDamage),
     sounds: bool(v.sounds, d.sounds),
@@ -97,7 +104,10 @@ export function setTeleportSettings(patch: Partial<Omit<TeleportSettings, "rules
 /** Changes the rules of one teleport kind. */
 export function setTeleportRules(kind: TeleportKind, patch: Partial<TeleportRules>): void {
   const current = getTeleportSettings();
-  const next = normalizeTeleport({ ...current, rules: { ...current.rules, [kind]: { ...current.rules[kind], ...patch } } });
+  const next = normalizeTeleport({
+    ...current,
+    rules: { ...current.rules, [kind]: { ...current.rules[kind], ...patch } },
+  });
   if (next) writeWorldJson(KEY, next);
 }
 

@@ -10,6 +10,9 @@ export const MAX_RANGES = 8;
 export const MAX_RANGE_BLOCKS = 30_000_000;
 export const RTP_LIMITS = { attempts: { min: 1, max: 20 }, protection: { min: 0, max: 60 } } as const;
 
+export const RTP_CENTERS = ["origin", "world_spawn", "spawn_warp", "player"] as const;
+export type RtpCenter = (typeof RTP_CENTERS)[number];
+
 export interface RtpRange {
   id: string;
   name: string;
@@ -23,8 +26,8 @@ export interface RtpSettings {
   /** Dimension ids players may be sent to. */
   dimensions: string[];
   ranges: RtpRange[];
-  /** origin = world 0,0; player = where the player is standing. */
-  center: "origin" | "player";
+  /** origin = world 0,0; world_spawn = the world's default spawn; spawn_warp = the /bus:spawn point (world spawn if unset); player = where the player stands. */
+  center: RtpCenter;
   /** How many random spots are tried before giving up. */
   attempts: number;
   /** Seconds of damage resistance after arriving (0 = none). */
@@ -47,7 +50,9 @@ export function normalizeRtp(v: unknown): RtpSettings | undefined {
   if (!isRecord(v)) return undefined;
   const d = DEFAULT_RTP;
   const dimensions = Array.isArray(v.dimensions)
-    ? [...new Set(v.dimensions.filter((x): x is string => typeof x === "string" && x.length > 0 && x.length <= 64))].slice(0, 32)
+    ? [
+        ...new Set(v.dimensions.filter((x): x is string => typeof x === "string" && x.length > 0 && x.length <= 64)),
+      ].slice(0, 32)
     : d.dimensions;
   const ranges: RtpRange[] = [];
   const seen = new Set<string>();
@@ -68,7 +73,7 @@ export function normalizeRtp(v: unknown): RtpSettings | undefined {
   return {
     dimensions,
     ranges: ranges.length > 0 ? ranges : d.ranges,
-    center: v.center === "player" ? "player" : "origin",
+    center: RTP_CENTERS.find((c) => c === v.center) ?? "origin",
     attempts: int(v.attempts, RTP_LIMITS.attempts.min, RTP_LIMITS.attempts.max, d.attempts),
     protection: int(v.protection, RTP_LIMITS.protection.min, RTP_LIMITS.protection.max, d.protection),
   };

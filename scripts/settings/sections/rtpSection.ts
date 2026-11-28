@@ -1,7 +1,15 @@
 import type { Player } from "@minecraft/server";
 import { CustomForm, ObservableBoolean, ObservableNumber } from "@minecraft/server-ui";
 import { raw, t } from "../../core/lang";
-import { dimensionLabel, getRtp, listWorldDimensions, RTP_LIMITS, setRtp, toggleDimension } from "../../rtp/rtpStore";
+import {
+  dimensionLabel,
+  getRtp,
+  listWorldDimensions,
+  RTP_CENTERS,
+  RTP_LIMITS,
+  setRtp,
+  toggleDimension,
+} from "../../rtp/rtpStore";
 import { createGuard } from "../guard";
 import { numberField } from "../numberField";
 import { showForm } from "../openForm";
@@ -33,26 +41,39 @@ export function openRtp(player: Player, back: () => void): void {
       form.toggle(dimensionLabel(id), on);
     }
 
-    const center = new ObservableNumber(s.center === "player" ? 1 : 0, WRITABLE);
-    guard.on(center, (v: number) => setRtp({ center: v === 1 ? "player" : "origin" }));
-    form
-      .divider()
-      .dropdown(
-        t("bus.rtp.center"),
-        center,
-        [
-          { label: t("bus.rtp.center.origin"), value: 0 },
-          { label: t("bus.rtp.center.player"), value: 1 },
-        ],
-        { description: t("bus.rtp.center.desc") }
-      );
+    const center = new ObservableNumber(Math.max(0, RTP_CENTERS.indexOf(s.center)), WRITABLE);
+    guard.on(center, (v: number) => setRtp({ center: RTP_CENTERS[v] ?? "origin" }));
+    form.divider().dropdown(
+      t("bus.rtp.center"),
+      center,
+      RTP_CENTERS.map((c, i) => ({ label: t(`bus.rtp.center.${c}`), value: i })),
+      { description: t("bus.rtp.center.desc") }
+    );
 
-    numberField(form, guard, "bus.rtp.attempts", s.attempts, RTP_LIMITS.attempts.min, RTP_LIMITS.attempts.max, (n) => setRtp({ attempts: n }), {
-      desc: "bus.rtp.attempts.desc",
-    });
-    numberField(form, guard, "bus.rtp.protection", s.protection, RTP_LIMITS.protection.min, RTP_LIMITS.protection.max, (n) => setRtp({ protection: n }), {
-      desc: "bus.rtp.protection.desc",
-    });
+    numberField(
+      form,
+      guard,
+      "bus.rtp.attempts",
+      s.attempts,
+      RTP_LIMITS.attempts.min,
+      RTP_LIMITS.attempts.max,
+      (n) => setRtp({ attempts: n }),
+      {
+        desc: "bus.rtp.attempts.desc",
+      }
+    );
+    numberField(
+      form,
+      guard,
+      "bus.rtp.protection",
+      s.protection,
+      RTP_LIMITS.protection.min,
+      RTP_LIMITS.protection.max,
+      (n) => setRtp({ protection: n }),
+      {
+        desc: "bus.rtp.protection.desc",
+      }
+    );
 
     form
       .divider()

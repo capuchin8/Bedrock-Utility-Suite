@@ -1,8 +1,9 @@
-import { Player, world } from "@minecraft/server";
+import { Player, world, type Vector3 } from "@minecraft/server";
 import { t, tell } from "../core/lang";
 import { canUse } from "../permissions/permissionStore";
 import { beginTeleport } from "../teleport/teleportService";
-import { getRtp, type RtpRange } from "./rtpStore";
+import { getWarpData, getWorldSpawnXZ } from "../warps/warpStore";
+import { getRtp, type RtpCenter, type RtpRange } from "./rtpStore";
 import { findSafeLocation } from "./rtpSearch";
 
 /** Starts a random teleport with the chosen dimension and range. Call inside system.run. */
@@ -18,7 +19,7 @@ export function startRtp(player: Player, permissionKey: string, dimensionId: str
     resolve: async () => {
       const s = getRtp();
       const dimension = world.getDimension(dimensionId);
-      const center = s.center === "player" ? player.location : { x: 0, y: 0, z: 0 };
+      const center = centerOf(s.center, player);
       const spot = await findSafeLocation(dimension, center, range.min, range.max, s.attempts);
       return spot ? { dimension, location: spot } : undefined;
     },
@@ -27,4 +28,24 @@ export function startRtp(player: Player, permissionKey: string, dimensionId: str
       if (seconds > 0) mover.addEffect("resistance", seconds * 20, { amplifier: 4, showParticles: false });
     },
   });
+}
+
+function centerOf(center: RtpCenter, player: Player): Vector3 {
+  switch (center) {
+    case "player":
+      return player.location;
+    case "world_spawn": {
+      const s = getWorldSpawnXZ();
+      return { x: s.x, y: 0, z: s.z };
+    }
+    case "spawn_warp": {
+      // The /bus:spawn point if one is set, otherwise the world spawn.
+      const p = getWarpData().spawn;
+      if (p) return { x: p.x, y: 0, z: p.z };
+      const s = getWorldSpawnXZ();
+      return { x: s.x, y: 0, z: s.z };
+    }
+    default:
+      return { x: 0, y: 0, z: 0 };
+  }
 }

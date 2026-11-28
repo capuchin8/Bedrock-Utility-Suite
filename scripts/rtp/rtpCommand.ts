@@ -23,7 +23,12 @@ for (const name of ["wild", "rtp"]) {
       }
       const dimensions = getEnabledDimensions();
       if (dimensions.length === 0) {
-        return reply(origin, CustomCommandStatus.Failure, "bus.rtp.no_dimensions", "No dimensions are enabled for random teleport.");
+        return reply(
+          origin,
+          CustomCommandStatus.Failure,
+          "bus.rtp.no_dimensions",
+          "No dimensions are enabled for random teleport."
+        );
       }
       const denied = checkTeleport("rtp", player);
       if (denied) return denialResult(origin, denied);
