@@ -95,6 +95,13 @@ import "./warps/warpCommands";
 import "./warps/warpFirstJoin";
 import "./settings/sections/warpSection";
 
+// Back and homes
+import "./back/backTracking";
+import "./back/backCommand";
+import "./homes/homeConfig";
+import "./homes/homeCommands";
+import "./settings/sections/homeSection";
+
 // Debug menu: stripped from production builds (see justfile dropLabels)
 import "./debug/debugSection";
 

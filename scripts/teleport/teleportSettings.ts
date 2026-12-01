@@ -8,8 +8,8 @@ import { registerShareable } from "../share/shareRegistry";
 
 const KEY = "bus:teleport_settings";
 
-export type TeleportKind = "rtp" | "tpa" | "warp" | "spawn";
-export const TELEPORT_KINDS: readonly TeleportKind[] = ["rtp", "tpa", "warp", "spawn"];
+export type TeleportKind = "rtp" | "tpa" | "warp" | "spawn" | "home" | "back";
+export const TELEPORT_KINDS: readonly TeleportKind[] = ["rtp", "tpa", "warp", "spawn", "home", "back"];
 
 export const TELEPORT_LIMITS = {
   cooldown: { min: 0, max: 86_400 },
@@ -41,6 +41,8 @@ export interface TeleportSettings {
   tpaTimeout: number;
   /** Allow /bus:tpahere. */
   tpaAllowHere: boolean;
+  /** /bus:back also remembers where the player died. */
+  backOnDeath: boolean;
 }
 
 export const DEFAULT_TELEPORT: TeleportSettings = {
@@ -49,12 +51,15 @@ export const DEFAULT_TELEPORT: TeleportSettings = {
     tpa: { cooldown: 10, warmup: 3, allowInCombat: false, cost: 0 },
     warp: { cooldown: 10, warmup: 3, allowInCombat: false, cost: 0 },
     spawn: { cooldown: 0, warmup: 3, allowInCombat: false, cost: 0 },
+    home: { cooldown: 10, warmup: 3, allowInCombat: false, cost: 0 },
+    back: { cooldown: 10, warmup: 3, allowInCombat: false, cost: 0 },
   },
   cancelOnMove: true,
   cancelOnDamage: true,
   sounds: true,
   tpaTimeout: 60,
   tpaAllowHere: true,
+  backOnDeath: true,
 };
 
 function int(v: unknown, min: number, max: number, fallback: number): number {
@@ -82,12 +87,15 @@ export function normalizeTeleport(v: unknown): TeleportSettings | undefined {
       tpa: normalizeRules(rules.tpa, d.rules.tpa),
       warp: normalizeRules(rules.warp, d.rules.warp),
       spawn: normalizeRules(rules.spawn, d.rules.spawn),
+      home: normalizeRules(rules.home, d.rules.home),
+      back: normalizeRules(rules.back, d.rules.back),
     },
     cancelOnMove: bool(v.cancelOnMove, d.cancelOnMove),
     cancelOnDamage: bool(v.cancelOnDamage, d.cancelOnDamage),
     sounds: bool(v.sounds, d.sounds),
     tpaTimeout: int(v.tpaTimeout, TELEPORT_LIMITS.tpaTimeout.min, TELEPORT_LIMITS.tpaTimeout.max, d.tpaTimeout),
     tpaAllowHere: bool(v.tpaAllowHere, d.tpaAllowHere),
+    backOnDeath: bool(v.backOnDeath, d.backOnDeath),
   };
 }
 

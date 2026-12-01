@@ -26,6 +26,14 @@ import { getTeleportSettings, type TeleportKind } from "./teleportSettings";
 // Event-driven: the warm-up loop (every 5 ticks) only exists while somebody is actually waiting, and the
 // damage listener is only subscribed the first time a warm-up starts.
 
+type BeforeMoveListener = (mover: Player) => void;
+const beforeMove: BeforeMoveListener[] = [];
+
+/** Runs just before any teleport moves a player (so the old position can still be read). Used by /bus:back. */
+export function onBeforeTeleportMove(listener: BeforeMoveListener): void {
+  beforeMove.push(listener);
+}
+
 export const TELEPORT_BYPASS_KEY = "bus:teleport_bypass";
 
 registerPermission({
@@ -357,6 +365,13 @@ async function complete(req: TeleportRequest): Promise<void> {
         clearBar(mover);
         req.onCancelled?.();
         return;
+      }
+      for (const l of beforeMove) {
+        try {
+          l(mover);
+        } catch (e) {
+          console.warn(`[bus:teleport] listener failed: ${e}`);
+        }
       }
       try {
         mover.teleport(dest.location, {

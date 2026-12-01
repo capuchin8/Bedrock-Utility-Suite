@@ -20,7 +20,7 @@ export function canUseWarp(player: Player, warp: Warp): boolean {
   return !warp.restricted || canUse(player, WARP_RESTRICTED_KEY);
 }
 
-function toDestination(p: WarpPoint): Destination | undefined {
+export function toDestination(p: WarpPoint): Destination | undefined {
   try {
     return {
       dimension: world.getDimension(p.dimension),

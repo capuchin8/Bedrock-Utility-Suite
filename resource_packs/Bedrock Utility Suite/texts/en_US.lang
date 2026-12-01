@@ -948,6 +948,8 @@ bus.teleport.kind.rtp=Random teleport
 bus.teleport.kind.tpa=TPA (player to player)
 bus.teleport.kind.warp=Warps
 bus.teleport.kind.spawn=Spawn
+bus.teleport.kind.home=Homes
+bus.teleport.kind.back=Back
 bus.teleport.cooldown=Cooldown (seconds)
 bus.teleport.cooldown.desc=Time before the same player can teleport again.
 bus.teleport.warmup=Warm-up (seconds)
@@ -1099,6 +1101,42 @@ bus.warps.edit.restricted=Restricted
 bus.warps.edit.restricted.desc=Only players with the Use restricted warps permission can use it.
 bus.warps.edit.move=Move to my position
 bus.warps.edit.delete=Delete this warp
+
+## ---- back ----
+bus.command.back.description=Return to where you were before your last teleport (or where you died)
+bus.perm.back_death.name=Use /back after dying
+bus.perm.back_death.desc=Lets players return to the place they died.
+bus.back.none=§cYou have nowhere to go back to.
+bus.back.no_death_access=§cYou can't use /back to return to where you died.
+bus.back.on_death=/back remembers where you died
+bus.back.on_death.desc=Players can return to their death location. The permission "Use /back after dying" can restrict it.
+
+## ---- homes ----
+bus.section.home.title=Homes
+bus.section.home.desc=How many homes each player can set.
+bus.share.home=Home settings
+bus.perm.home_unlimited.name=Unlimited homes
+bus.perm.home_unlimited.desc=Ignores the home limit (up to 50 homes).
+bus.command.home.description=Teleport to one of your homes
+bus.command.sethome.description=Set a home at your position (name optional)
+bus.command.delhome.description=Delete one of your homes
+bus.command.homes.description=Manage your homes
+bus.home.intro=Players set homes with /bus:sethome and go with /bus:home. Cooldown, warm-up and price are in Teleport Rules.
+bus.home.max=Homes per player
+bus.home.max.desc=Players with the Unlimited homes permission ignore this.
+bus.home.none=§eYou have no homes. Use /sethome.
+bus.home.none_menu=You have no homes yet.
+bus.home.not_found=§cYou don't have a home with that name.
+bus.home.invalid=§cThat name isn't valid.
+bus.home.full=§cYou have reached your home limit.
+bus.home.created=§aHome set at your position.
+bus.home.moved=§aHome moved to your position.
+bus.home.deleted=§aHome deleted.
+bus.home.picker.title=Choose a home
+bus.home.manager.title=Your homes
+bus.home.manager.count=Homes: %s / %s
+bus.home.go=Teleport
+bus.home.delete=Delete this home
 
 ## ---- anti-cheat / anti-lag ----
 bus.section.anti_lag.title=Anti lag

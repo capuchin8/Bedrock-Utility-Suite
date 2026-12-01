@@ -96,6 +96,8 @@ function openTeleport(player: Player, back: () => void): void {
     rules("tpa");
     rules("warp");
     rules("spawn");
+    rules("home");
+    rules("back");
 
     numberField(
       form,
@@ -109,6 +111,7 @@ function openTeleport(player: Player, back: () => void): void {
         desc: "bus.tpa.timeout.desc",
       }
     );
+    flag("bus.back.on_death", s.backOnDeath, (v) => setTeleportSettings({ backOnDeath: v }), "bus.back.on_death.desc");
     flag(
       "bus.tpa.allow_here",
       s.tpaAllowHere,
