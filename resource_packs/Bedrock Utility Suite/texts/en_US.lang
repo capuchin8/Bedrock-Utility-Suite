@@ -850,7 +850,7 @@ item.bus:inventory_hidden_notice=Hidden inventory: items placed here are lost wh
 
 ## ---- anti-cheat / anti-dupe ----
 bus.section.anti_cheat.title=Anti cheat
-bus.section.anti_cheat.desc=Protections against exploits and duplication.
+bus.section.anti_cheat.desc=Protections against exploits, duplication and lag.
 bus.section.anti_dupe.title=Anti dupe
 bus.anti_dupe.intro=Stops known duplication exploits. Each rule can be switched off on its own.
 bus.anti_dupe.enabled=Anti dupe enabled
@@ -1099,3 +1099,48 @@ bus.warps.edit.restricted=Restricted
 bus.warps.edit.restricted.desc=Only players with the Use restricted warps permission can use it.
 bus.warps.edit.move=Move to my position
 bus.warps.edit.delete=Delete this warp
+
+## ---- anti-cheat / anti-lag ----
+bus.section.anti_lag.title=Anti lag
+bus.anti_lag.intro=Removes extras when too many of the same thing crowd together. Removed things drop nothing.
+bus.anti_lag.enabled=Anti lag enabled
+bus.anti_lag.enabled.desc=Master switch. Off = no event listeners or timers are active.
+bus.anti_lag.alerts=Staff chat alerts
+bus.anti_lag.alerts.desc=Tell staff in chat when something is removed (at most every 30 seconds per area).
+bus.anti_lag.radius=Crowd radius (2-32 blocks)
+bus.anti_lag.radius.desc=Things this close to each other count as one crowd.
+bus.anti_lag.interval=Check every (1-60 seconds)
+bus.anti_lag.interval.desc=Shorter reacts faster but does a little more work.
+bus.anti_lag.limit.desc=How many may stay in one crowd (1-1000).
+bus.anti_lag.rule.silverfish=Silverfish
+bus.anti_lag.rule.silverfish.desc=Named silverfish are never removed.
+bus.anti_lag.limit.silverfish=Silverfish limit
+bus.anti_lag.rule.slimes=Slimes and magma cubes
+bus.anti_lag.rule.slimes.desc=Removes the biggest first. Named ones are never removed.
+bus.anti_lag.limit.slimes=Slime limit
+bus.anti_lag.rule.mobs=Other crowded mobs
+bus.anti_lag.rule.mobs.desc=Limits each mob type, including farm animals. Keeps named, tamed, leashed and ridden mobs, villagers and bosses.
+bus.anti_lag.limit.mobs=Limit per mob type
+bus.anti_lag.rule.items=Dropped items
+bus.anti_lag.rule.items.desc=Counts item stacks. Keeps renamed, enchanted and lore items, shulker boxes and bundles.
+bus.anti_lag.limit.items=Dropped stack limit
+bus.anti_lag.rule.xp_orbs=Experience orbs
+bus.anti_lag.rule.xp_orbs.desc=The XP in removed orbs is lost.
+bus.anti_lag.limit.xp_orbs=Orb limit
+bus.anti_lag.rule.projectiles=Arrows, snowballs and eggs
+bus.anti_lag.rule.projectiles.desc=Limits each type. Arrows stuck in blocks count too.
+bus.anti_lag.limit.projectiles=Limit per projectile type
+bus.anti_lag.rule.tnt=Primed TNT
+bus.anti_lag.rule.tnt.desc=Can break TNT cannons.
+bus.anti_lag.limit.tnt=Primed TNT limit
+bus.anti_lag.alert.silverfish=§e[Anti lag]§r Removed %s silverfish near %s, %s, %s.
+bus.anti_lag.alert.slimes=§e[Anti lag]§r Removed %s slimes near %s, %s, %s.
+bus.anti_lag.alert.mobs=§e[Anti lag]§r Removed %s crowded mobs near %s, %s, %s.
+bus.anti_lag.alert.items=§e[Anti lag]§r Removed %s dropped item stacks near %s, %s, %s.
+bus.anti_lag.alert.xp_orbs=§e[Anti lag]§r Removed %s experience orbs near %s, %s, %s.
+bus.anti_lag.alert.projectiles=§e[Anti lag]§r Removed %s projectiles near %s, %s, %s.
+bus.anti_lag.alert.tnt=§e[Anti lag]§r Removed %s primed TNT near %s, %s, %s.
+bus.perm.anti_lag_alerts.name=Receive anti lag alerts
+bus.perm.anti_lag_alerts.desc=See a chat message whenever anti lag removes something.
+bus.share.anti_lag=Anti lag
+bus.share.anti_lag.invalid=Anti lag settings in the code are invalid.

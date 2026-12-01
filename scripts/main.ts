@@ -73,6 +73,11 @@ import "./antiCheat/antiDupe/antiDupeShare";
 import "./antiCheat/antiDupe/antiDupeAlerts";
 import "./settings/sections/antiDupeSection";
 
+// Anti-Cheat / Anti-Lag
+import "./antiCheat/antiLag/antiLagSweeper";
+import "./antiCheat/antiLag/antiLagShare";
+import "./settings/sections/antiLagSection";
+
 // Teleport (shared rules, Random Teleport, TPA)
 import "./teleport/teleportSettings";
 import "./teleport/teleportService";
