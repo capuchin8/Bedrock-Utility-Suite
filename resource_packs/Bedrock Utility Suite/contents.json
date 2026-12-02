@@ -4,6 +4,9 @@
       "path": "LICENSE"
     },
     {
+      "path": "animations/bus_vanish.animation.json"
+    },
+    {
       "path": "blocks.json"
     },
     {
@@ -20,6 +23,9 @@
     },
     {
       "path": "particles/logo.json"
+    },
+    {
+      "path": "particles/vanish_marker.json"
     },
     {
       "path": "sounds/music/MP_loop.ogg"
@@ -175,9 +181,6 @@
       "path": "textures/3d_blocks/black_wool.png"
     },
     {
-      "path": "textures/3d_blocks/blocks.png"
-    },
-    {
       "path": "textures/3d_blocks/blue_concrete.png"
     },
     {
@@ -188,6 +191,9 @@
     },
     {
       "path": "textures/3d_blocks/blue_wool.png"
+    },
+    {
+      "path": "textures/3d_blocks/brain_coral_block.png"
     },
     {
       "path": "textures/3d_blocks/bricks.png"
@@ -205,6 +211,9 @@
       "path": "textures/3d_blocks/brown_wool.png"
     },
     {
+      "path": "textures/3d_blocks/bubble_coral_block.png"
+    },
+    {
       "path": "textures/3d_blocks/cherry_leaves.png"
     },
     {
@@ -215,6 +224,9 @@
     },
     {
       "path": "textures/3d_blocks/chest.png"
+    },
+    {
+      "path": "textures/3d_blocks/cobblestone.png"
     },
     {
       "path": "textures/3d_blocks/crimson_nylium.png"
@@ -250,6 +262,9 @@
       "path": "textures/3d_blocks/dark_prismarine.png"
     },
     {
+      "path": "textures/3d_blocks/deepslate.png"
+    },
+    {
       "path": "textures/3d_blocks/deepslate_bricks.png"
     },
     {
@@ -259,10 +274,16 @@
       "path": "textures/3d_blocks/dripstone_block.png"
     },
     {
+      "path": "textures/3d_blocks/end_stone.png"
+    },
+    {
       "path": "textures/3d_blocks/end_stone_bricks.png"
     },
     {
       "path": "textures/3d_blocks/ender_chest.png"
+    },
+    {
+      "path": "textures/3d_blocks/fire_coral_block.png"
     },
     {
       "path": "textures/3d_blocks/flowering_azalea.png"
@@ -277,7 +298,13 @@
       "path": "textures/3d_blocks/glow_lichen.png"
     },
     {
+      "path": "textures/3d_blocks/glowstone.png"
+    },
+    {
       "path": "textures/3d_blocks/grass_block.png"
+    },
+    {
+      "path": "textures/3d_blocks/gravel.png"
     },
     {
       "path": "textures/3d_blocks/gray_concrete.png"
@@ -302,6 +329,9 @@
     },
     {
       "path": "textures/3d_blocks/green_wool.png"
+    },
+    {
+      "path": "textures/3d_blocks/horn_coral_block.png"
     },
     {
       "path": "textures/3d_blocks/jungle_leaves.png"
@@ -388,6 +418,9 @@
       "path": "textures/3d_blocks/nether_wart_block.png"
     },
     {
+      "path": "textures/3d_blocks/netherrack.png"
+    },
+    {
       "path": "textures/3d_blocks/oak_leaves.png"
     },
     {
@@ -398,6 +431,9 @@
     },
     {
       "path": "textures/3d_blocks/oak_wood.png"
+    },
+    {
+      "path": "textures/3d_blocks/ochre_froglight.png"
     },
     {
       "path": "textures/3d_blocks/orange_concrete.png"
@@ -431,6 +467,9 @@
     },
     {
       "path": "textures/3d_blocks/pale_oak_planks.png"
+    },
+    {
+      "path": "textures/3d_blocks/pearlescent_froglight.png"
     },
     {
       "path": "textures/3d_blocks/pink_concrete.png"
@@ -490,6 +529,9 @@
       "path": "textures/3d_blocks/red_poplar_leaves.png"
     },
     {
+      "path": "textures/3d_blocks/red_sand.png"
+    },
+    {
       "path": "textures/3d_blocks/red_stained_glass.png"
     },
     {
@@ -503,6 +545,9 @@
     },
     {
       "path": "textures/3d_blocks/sand.png"
+    },
+    {
+      "path": "textures/3d_blocks/sea_lantern.png"
     },
     {
       "path": "textures/3d_blocks/shulker_box.png"
@@ -535,7 +580,13 @@
       "path": "textures/3d_blocks/tinted_glass.png"
     },
     {
+      "path": "textures/3d_blocks/tube_coral_block.png"
+    },
+    {
       "path": "textures/3d_blocks/tuff_bricks.png"
+    },
+    {
+      "path": "textures/3d_blocks/verdant_froglight.png"
     },
     {
       "path": "textures/3d_blocks/warped_nylium.png"
@@ -548,6 +599,9 @@
     },
     {
       "path": "textures/3d_blocks/warped_wart_block.png"
+    },
+    {
+      "path": "textures/3d_blocks/water.png"
     },
     {
       "path": "textures/3d_blocks/white_concrete.png"
@@ -605,12 +659,6 @@
     },
     {
       "path": "ui/server_form.json"
-    },
-    {
-      "path": "particles/vanish_marker.json"
-    },
-    {
-      "path": "animations/bus_vanish.animation.json"
     }
   ],
   "version": 1
