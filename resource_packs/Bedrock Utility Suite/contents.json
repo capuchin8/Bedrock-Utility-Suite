@@ -214,6 +214,9 @@
       "path": "textures/3d_blocks/bubble_coral_block.png"
     },
     {
+      "path": "textures/3d_blocks/calibrated_sculk_sensor.png"
+    },
+    {
       "path": "textures/3d_blocks/cherry_leaves.png"
     },
     {
@@ -271,7 +274,13 @@
       "path": "textures/3d_blocks/dirt.png"
     },
     {
+      "path": "textures/3d_blocks/dispenser.png"
+    },
+    {
       "path": "textures/3d_blocks/dripstone_block.png"
+    },
+    {
+      "path": "textures/3d_blocks/dropper.png"
     },
     {
       "path": "textures/3d_blocks/end_stone.png"
@@ -454,6 +463,9 @@
       "path": "textures/3d_blocks/packed_ice.png"
     },
     {
+      "path": "textures/3d_blocks/packed_ice_bricks.png"
+    },
+    {
       "path": "textures/3d_blocks/pale_moss_block.png"
     },
     {
@@ -547,6 +559,9 @@
       "path": "textures/3d_blocks/sand.png"
     },
     {
+      "path": "textures/3d_blocks/sculk_sensor.png"
+    },
+    {
       "path": "textures/3d_blocks/sea_lantern.png"
     },
     {
@@ -554,6 +569,9 @@
     },
     {
       "path": "textures/3d_blocks/small_dripleaf.png"
+    },
+    {
+      "path": "textures/3d_blocks/snow_bricks.png"
     },
     {
       "path": "textures/3d_blocks/spore_blossom.png"
