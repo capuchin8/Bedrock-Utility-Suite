@@ -32,7 +32,7 @@ A modular utility framework for Minecraft Bedrock Edition servers, realms and wo
 
 ## Requirements
 
-Minecraft Bedrock Edition v26.60 or later
+Minecraft Bedrock Edition v26.70 or later
 
 ## Documentation
 
