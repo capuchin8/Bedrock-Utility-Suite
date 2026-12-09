@@ -365,7 +365,7 @@ export const BUS_ITEM_ICON_MAP: Record<string, string> = {
   record_wait: "textures/items/record_wait",
   record_ward: "textures/items/record_ward",
   recovery_compass: "textures/items/recovery_compass_item",
-  redstone_dust: "textures/items/redstone_dust",
+  redstone: "textures/items/redstone_dust",
   reeds: "textures/items/reeds",
   repeater: "textures/items/repeater",
   resin_brick: "textures/items/resin_brick",
@@ -732,6 +732,12 @@ export const BUS_3D_BLOCK_ICONS: Record<string, string> = {
   horn_coral: "textures/blocks/coral_plant_yellow",
   tube_coral: "textures/blocks/coral_plant_blue",
   water: "textures/blocks/water",
+  dispenser: "textures/3d_blocks/dispenser",
+  dropper: "textures/3d_blocks/dropper",
+  sculk_sensor: "textures/3d_blocks/sculk_sensor",
+  calebrated_sculk_sensor: "textures/3d_blocks/calebrated_sculk_sensor",
+  snow_bricks: "textures/3d_blocks/snow_bricks",
+  packed_ice_bricks: "textures/3d_blocks/packed_ice_bricks",
 };
 
 /**
