@@ -735,7 +735,7 @@ export const BUS_3D_BLOCK_ICONS: Record<string, string> = {
   dispenser: "textures/3d_blocks/dispenser",
   dropper: "textures/3d_blocks/dropper",
   sculk_sensor: "textures/3d_blocks/sculk_sensor",
-  calebrated_sculk_sensor: "textures/3d_blocks/calebrated_sculk_sensor",
+  calibrated_sculk_sensor: "textures/3d_blocks/calibrated_sculk_sensor",
   snow_bricks: "textures/3d_blocks/snow_bricks",
   packed_ice_bricks: "textures/3d_blocks/packed_ice_bricks",
 };
